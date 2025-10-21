@@ -46,6 +46,119 @@
 ### Documentation
 - **Swagger/OpenAPI**: API 문서 자동화
 
+## 🏗️ 아키텍처 및 설계
+
+### 계층형 아키텍처 (Layered Architecture)
+```
+┌─────────────────────────────────────┐
+│         Controller Layer            │  ← REST API 엔드포인트
+├─────────────────────────────────────┤
+│          Service Layer              │  ← 비즈니스 로직
+├─────────────────────────────────────┤
+│        Repository Layer             │  ← 데이터 접근
+├─────────────────────────────────────┤
+│         Database (MySQL)            │  ← 영속성 계층
+└─────────────────────────────────────┘
+```
+
+### 주요 디자인 패턴
+- **DTO Pattern**: 계층 간 데이터 전송
+- **Repository Pattern**: 데이터 접근 추상화
+- **Dependency Injection**: Spring IoC 컨테이너 활용
+- **Builder Pattern**: 엔티티 및 DTO 생성
+- **Exception Handling**: 전역 예외 처리 (@ControllerAdvice)
+
+## 🔐 보안 구현
+
+### JWT 인증 플로우
+```
+1. 사용자 로그인 요청
+2. 서버에서 자격증명 검증
+3. JWT Access Token + Refresh Token 발급
+4. 클라이언트는 요청 시 Authorization Header에 토큰 포함
+5. JwtRequestFilter에서 토큰 검증 및 인증 처리
+```
+
+### 보안 기능
+- **JWT Token**: Access Token (단기) + Refresh Token (장기) 전략
+- **Spring Security**: 엔드포인트별 접근 제어
+- **Password Encryption**: BCrypt 해싱 알고리즘
+- **CORS 설정**: 크로스 도메인 요청 제어
+- **Custom Exception Handling**: 보안 예외 상황 처리
+
+## 🚀 주요 기술 구현
+
+### 1. JWT 인증 시스템
+```java
+- JwtUtil: JWT 토큰 생성, 파싱, 검증
+- JwtRequestFilter: 요청마다 토큰 검증 (OncePerRequestFilter)
+- SecurityConfig: Spring Security 설정
+```
+
+### 2. Firebase 연동
+```java
+- Firebase Admin SDK 초기화
+- Firebase Authentication 토큰 검증
+- 소셜 로그인 (Google, Apple 등) 지원
+```
+
+### 3. Redis 캐싱
+```java
+- Redis Template 설정
+- 세션 관리 및 임시 데이터 저장
+- Refresh Token 저장소
+```
+
+### 4. 예외 처리 전략
+```java
+- CustomException: 비즈니스 예외 정의
+- ErrorCode: 에러 코드 및 메시지 enum
+- CustomExceptionHandler: @RestControllerAdvice로 전역 예외 처리
+- ErrorResponseEntity: 일관된 에러 응답 형식
+```
+
+### 5. API 문서화
+```java
+- Swagger/OpenAPI 3.0 사용
+- @Operation, @ApiResponse 어노테이션으로 상세 문서화
+- JWT 인증 포함한 Try-it-out 기능
+```
+
+## 💾 데이터베이스 설계
+
+### 주요 엔티티
+- **User**: 사용자 정보 (OAuth 정보 포함)
+- **Category**: 할 일 카테고리
+- **Todo**: 날짜별 할 일
+- **TodoSomeday**: 언젠가 할 일
+- **Sticker**: 사용자 스티커
+- **ShopSticker/ShopColor**: 상점 아이템
+- **PurchaseSticker/PurchaseColor**: 구매 내역
+- **Coupon**: 쿠폰 정보
+- **CouponUsage**: 쿠폰 사용 내역
+
+### 관계 설정
+- User ↔ Category: 1:N
+- Category ↔ Todo: 1:N
+- User ↔ Todo: 1:N
+- User ↔ PurchaseSticker/Color: 1:N
+- User ↔ CouponUsage: 1:N
+
+## ⚡ 성능 최적화
+
+### 데이터베이스 최적화
+- **JPA N+1 문제 해결**: Fetch Join 사용
+- **인덱스 설정**: 자주 조회되는 컬럼에 인덱스 적용
+- **Lazy Loading**: 연관관계 지연 로딩 전략
+
+### 캐싱 전략
+- **Redis 캐시**: 자주 조회되는 데이터 캐싱
+- **로컬 캐시**: Spring Cache 활용
+
+### API 최적화
+- **DTO 변환**: 필요한 데이터만 응답
+- **페이지네이션**: 대량 데이터 조회 시 페이징 처리
+
 ## 📁 프로젝트 구조
 
 ```
