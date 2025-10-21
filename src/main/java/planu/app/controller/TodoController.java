@@ -4,6 +4,7 @@ import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import lombok.RequiredArgsConstructor;
+import planu.app.api.TodoApiSpecification;
 import planu.app.dto.request.todo.CreateTodosRequest;
 import planu.app.dto.request.todo.CreateTodoRequest;
 import planu.app.dto.request.todo.UpdateTodoRequest;
@@ -15,7 +16,7 @@ import java.util.List;
 @RestController
 @RequestMapping("/todo")
 @RequiredArgsConstructor
-public class TodoController {
+public class TodoController implements TodoApiSpecification {
 
     private final TodoService todoService;
 

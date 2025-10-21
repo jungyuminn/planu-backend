@@ -3,7 +3,7 @@ package planu.app.controller;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import lombok.RequiredArgsConstructor;
-
+import planu.app.api.PurchaseColorApiSpecification;
 import planu.app.dto.response.purchase_color.GetPurchaseColorResponse;
 import planu.app.dto.response.purchase_color.PurchaseColorResponse;
 import planu.app.service.PurchaseColorService;
@@ -13,7 +13,7 @@ import java.util.List;
 @RestController
 @RequestMapping("/purchase_color")
 @RequiredArgsConstructor
-public class PurchaseColorController {
+public class PurchaseColorController implements PurchaseColorApiSpecification {
 
     private final PurchaseColorService purchaseColorService;
 

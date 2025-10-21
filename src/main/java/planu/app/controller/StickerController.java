@@ -4,6 +4,7 @@ import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import lombok.RequiredArgsConstructor;
+import planu.app.api.StickerApiSpecification;
 import planu.app.dto.request.sticker.CreateStickerRequest;
 import planu.app.dto.response.sticker.CreateStickerResponse;
 import planu.app.dto.response.sticker.DeleteStickerResponse;
@@ -15,7 +16,7 @@ import java.util.List;
 @RestController
 @RequestMapping("/sticker")
 @RequiredArgsConstructor
-public class StickerController {
+public class StickerController implements StickerApiSpecification {
 
     private final StickerService stickerService;
 

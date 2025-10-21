@@ -3,7 +3,7 @@ package planu.app.controller;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import lombok.RequiredArgsConstructor;
-
+import planu.app.api.PurchaseStickerApiSpecification;
 import planu.app.dto.response.purchase_sticker.GetPurchaseStickerResponse;
 import planu.app.dto.response.purchase_sticker.PurchaseStickerResponse;
 import planu.app.service.PurchaseStickerService;
@@ -13,7 +13,7 @@ import java.util.List;
 @RestController
 @RequestMapping("/purchase_sticker")
 @RequiredArgsConstructor
-public class PurchaseStickerController {
+public class PurchaseStickerController implements PurchaseStickerApiSpecification {
 
     private final PurchaseStickerService purchaseStickerService;
 

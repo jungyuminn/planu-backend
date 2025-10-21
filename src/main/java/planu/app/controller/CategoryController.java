@@ -4,6 +4,7 @@ import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import lombok.RequiredArgsConstructor;
+import planu.app.api.CategoryApiSpecification;
 import planu.app.dto.request.category.CreateCategoryRequest;
 import planu.app.dto.request.category.UpdateCategoryRequest;
 import planu.app.dto.response.category.CreateCategoryResponse;
@@ -17,7 +18,7 @@ import java.util.List;
 @RestController
 @RequestMapping("/category")
 @RequiredArgsConstructor
-public class CategoryController {
+public class CategoryController implements CategoryApiSpecification {
 
     private final CategoryService categoryService;
 

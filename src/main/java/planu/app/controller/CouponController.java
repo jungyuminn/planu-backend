@@ -3,6 +3,7 @@ package planu.app.controller;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import lombok.RequiredArgsConstructor;
+import planu.app.api.CouponApiSpecification;
 import planu.app.dto.request.coupon.UseCouponRequest;
 import planu.app.dto.response.coupon.GetCouponResponse;
 import planu.app.dto.response.coupon.UseCouponResponse;
@@ -13,7 +14,7 @@ import java.util.List;
 @RestController
 @RequestMapping("/coupon")
 @RequiredArgsConstructor
-public class CouponController {
+public class CouponController implements CouponApiSpecification {
 
     private final CouponService couponService;
 
