@@ -38,7 +38,7 @@ dependencies {
 	implementation 'com.google.firebase:firebase-admin:9.4.3'
 	implementation 'com.google.protobuf:protobuf-java:3.21.12'
 	implementation 'org.springframework.boot:spring-boot-starter-data-redis'
-	implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:2.3.0'
+	implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:2.7.0'
 	implementation 'org.springframework.boot:spring-boot-starter-validation'
 	implementation 'com.mysql:mysql-connector-j'
 	compileOnly 'org.projectlombok:lombok'
